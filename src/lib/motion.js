@@ -19,21 +19,6 @@ export const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: easeOut } },
 }
 
-export const scaleIn = {
-  hidden: { opacity: 0, scale: 0.94 },
-  show: { opacity: 1, scale: 1, transition: { duration: 0.7, ease: easeOut } },
-}
-
-export const blurUp = {
-  hidden: { opacity: 0, y: 20, filter: 'blur(10px)' },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.8, ease: easeOut },
-  },
-}
-
 /**
  * Conteneur orchestrant ses enfants.
  * @param {number} stagger décalage entre chaque enfant (s)

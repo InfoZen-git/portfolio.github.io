@@ -3,7 +3,6 @@ import { Mail } from 'lucide-react'
 import Section from '../ui/Section'
 import SectionHeading from '../ui/SectionHeading'
 import MagneticButton from '../ui/MagneticButton'
-import GradientMesh from '../background/GradientMesh'
 import { getIcon } from '../ui/icons'
 import { contact, profile, socials } from '../../data/site'
 import { easeOut, fadeUp, stagger, viewportOnce } from '../../lib/motion'
@@ -12,12 +11,8 @@ export default function Contact() {
   return (
     <Section id="contact" className="overflow-hidden">
       <div className="relative">
-        <GradientMesh className="opacity-40" />
-
         <div className="relative">
           <SectionHeading
-            index="05"
-            eyebrow="Contact"
             title={contact.heading}
             description={contact.description}
             align="center"
@@ -38,20 +33,6 @@ export default function Contact() {
                 <Mail className="size-4" />
                 {profile.email}
               </MagneticButton>
-            </motion.div>
-
-            <motion.div variants={fadeUp} className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="h-px w-10 bg-gradient-to-r from-transparent to-white/15"
-              />
-              <span className="font-mono text-xs tracking-[0.25em] text-muted uppercase">
-                ou ailleurs
-              </span>
-              <span
-                aria-hidden="true"
-                className="h-px w-10 bg-gradient-to-l from-transparent to-white/15"
-              />
             </motion.div>
 
             <motion.ul variants={stagger(0.08)} className="flex flex-wrap justify-center gap-3">

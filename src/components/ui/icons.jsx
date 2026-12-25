@@ -1,19 +1,4 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Briefcase,
-  Calculator,
-  Code2,
-  Cpu,
-  Mail,
-  MapPin,
-  Nfc,
-  Rocket,
-  Server,
-  Sparkles,
-  Video,
-  Wrench,
-} from 'lucide-react'
+import { CircleHelp } from 'lucide-react'
 
 /** Icône de marque générique : un seul <path> dans une viewBox 24. */
 function brandIcon(path, displayName) {
@@ -61,23 +46,9 @@ export const icons = {
   tiktok: Tiktok,
   instagram: Instagram,
   discord: Discord,
-  mail: Mail,
-  video: Video,
-  code: Code2,
-  server: Server,
-  briefcase: Briefcase,
-  rocket: Rocket,
-  calculator: Calculator,
-  wrench: Wrench,
-  nfc: Nfc,
-  cpu: Cpu,
-  sparkles: Sparkles,
-  location: MapPin,
-  arrowRight: ArrowRight,
-  arrowUpRight: ArrowUpRight,
 }
 
 /** Résout une clé d'icône ; renvoie une icône neutre si la clé est inconnue. */
 export function getIcon(name) {
-  return icons[name] ?? Sparkles
+  return icons[name] ?? CircleHelp
 }

@@ -2,7 +2,6 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import Section from '../ui/Section'
 import SectionHeading from '../ui/SectionHeading'
-import SpotlightCard from '../ui/SpotlightCard'
 import { getIcon } from '../ui/icons'
 import { channels } from '../../data/site'
 import { easeOut, viewportOnce } from '../../lib/motion'
@@ -21,10 +20,7 @@ export default function Content() {
   return (
     <Section id="content">
       <SectionHeading
-        index="04"
-        eyebrow="Contenu"
-        title="Où me suivre au quotidien"
-        description="Des astuces tech courtes, des tutos plus poussés et une communauté pour en discuter."
+        title="Où me suivre"
       />
 
       <ul className="mt-14 grid gap-5 sm:grid-cols-2">
@@ -41,7 +37,7 @@ export default function Content() {
               variants={cardVariants}
               className="h-full"
             >
-              <SpotlightCard className="h-full">
+              <div className="group h-full rounded-2xl border border-white/8 bg-panel/40 transition-colors duration-300 hover:border-white/20">
                 <a
                   href={channel.href}
                   target="_blank"
@@ -73,7 +69,7 @@ export default function Content() {
                     {channel.description}
                   </p>
                 </a>
-              </SpotlightCard>
+              </div>
             </motion.li>
           )
         })}

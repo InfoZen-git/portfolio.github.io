@@ -1,20 +1,16 @@
 /**
  * Source de vérité du site.
  * Tout le contenu éditable vit ici, les composants ne font que l'afficher.
- * Pour ajouter un projet, un business ou un réseau : ajoute une entrée dans le tableau.
- *
  * Les `icon` sont des clés du registre défini dans src/components/ui/icons.jsx
- * Les `span` sont exprimés en colonnes sur une grille de 6.
  */
 
 export const profile = {
   firstName: 'Octave',
   brand: 'InfoZen',
-  role: 'Créateur tech, développeur & entrepreneur',
+  role: 'Vidéos tech, logiciels open source et homelab',
   tagline:
-    "Je vulgarise la tech, je code des outils open source, je fais tourner mon propre homelab et j'en tire des activités bien réelles. L'idée : rendre la technologie simple, utile et un peu plus zen.",
+    "Je montre des astuces Windows et réseau en vidéo. Quand une astuce demande plus qu'une vidéo, j'en fais un logiciel.",
   location: 'France',
-  availability: 'Ouvert aux collaborations',
   email: 'contact.infozen68@gmail.com',
 }
 
@@ -28,40 +24,19 @@ export const nav = [
 ]
 
 export const about = {
-  heading: 'Plusieurs casquettes, une seule obsession',
+  heading: "Moi, c'est Octave",
   paragraphs: [
-    "Je m'appelle Octave, et sous le nom d'InfoZen je partage des astuces tech au quotidien : optimisation, sécurité, logiciels, réseau. Le genre de contenu que j'aurais aimé trouver quand j'ai commencé.",
-    "En parallèle, je développe. Quand une astuce mérite mieux qu'une vidéo de 60 secondes, j'en fais un outil, et c'est comme ça qu'est né Klyr-optimizer, un optimiseur Windows open source.",
-    "Pour comprendre vraiment l'infra, rien ne vaut la pratique : j'auto-héberge un homelab complet, du routeur jusqu'aux conteneurs Docker, en passant par un modèle IA local et un dashboard sur Arduino. Je casse, je répare, j'explique.",
-    "Et tout ça finit par servir : dépannage, revente de matériel, produits pour les commerçants du coin. La tech, quand elle est bien comprise, ça devient une activité.",
+    "InfoZen, c'est le nom sous lequel je publie : optimisation, sécurité, logiciels, réseau. Des vidéos courtes sur TikTok et Instagram, des tutos sur YouTube.",
+    "Klyr-optimizer est parti de là. À force d'expliquer les mêmes réglages Windows un par un, autant les réunir dans une application que tout le monde peut lire et télécharger.",
+    "Le reste du temps, je m'occupe de mon homelab, je dépanne des ordinateurs, j'en achète et j'en revends, et je développe un SaaS.",
   ],
-  pillars: [
-    {
-      icon: 'video',
-      title: 'Créateur',
-      description:
-        'Des formats courts et clairs sur TikTok, Instagram et YouTube. Zéro blabla, que du concret.',
-    },
-    {
-      icon: 'code',
-      title: 'Développeur',
-      description:
-        "Des outils open source et des applications sur mesure, publiés et maintenus sur GitHub.",
-    },
-    {
-      icon: 'server',
-      title: 'Homelab',
-      description:
-        'Une infra maison auto-hébergée : Docker, DNS filtrant, supervision, domotique et IA locale.',
-    },
-    {
-      icon: 'briefcase',
-      title: 'Entrepreneur',
-      description:
-        'Des activités concrètes autour de la tech : prestation, revente, produits locaux et un SaaS en route.',
-    },
+  facts: [
+    { term: 'Vidéo', detail: 'TikTok, Instagram, YouTube' },
+    { term: 'Code', detail: 'C#, Python, JavaScript' },
+    { term: 'Homelab', detail: 'Raspberry Pi 4B et serveur ZimaOS, sous Docker' },
+    { term: 'Atelier', detail: 'Dépannage, achat et revente de PC' },
   ],
-  // Clés du registre de logos défini dans src/components/ui/techIcons.jsx
+  // Clés du registre de logos défini dans src/components/ui/techIcons.js
   stack: [
     'react',
     'tailwindcss',
@@ -81,215 +56,149 @@ export const about = {
     'git',
     'github',
   ],
-  terminal: [
-    { prompt: '~', command: 'whoami' },
-    { output: 'octave, alias infozen' },
-    { prompt: '~', command: 'cat roles.txt' },
-    { output: 'créateur · développeur · homelabber · entrepreneur' },
-    { prompt: '~', command: 'uptime --since' },
-    { output: 'à fond dans la tech depuis toujours' },
-  ],
 }
 
 export const projects = [
   {
     id: 'klyr-optimizer',
     title: 'Klyr-optimizer',
-    kind: 'Open source',
-    status: 'live',
-    span: 6,
-    visual: 'checklist',
+    kind: 'Logiciel Windows open source, v2.5.0',
+    visual: 'klyr',
     summary:
-      "Un optimiseur PC Windows open source, écrit en C# / WPF : 40 optimisations réparties en 5 modules, du monitoring matériel et 5 outils avancés. 100 % local, sans télémétrie, et disponible en français comme en anglais.",
-    tags: ['C#', 'WPF', 'Windows 10 / 11', 'Open source'],
-    features: [
-      '40 optimisations en 5 modules',
-      'Monitoring matériel intégré',
-      '5 outils avancés',
-      'Aucune télémétrie, 100 % local',
-    ],
+      "44 réglages Windows réunis dans une seule application, avec 11 outils et le suivi du matériel en direct. Tout se passe sur ton PC : pas de compte, pas de télémétrie, et un point de restauration avant de toucher au système. Développé avec Yahya.",
     links: [
       {
-        label: 'Voir sur GitHub',
+        label: 'Code source sur GitHub',
         href: 'https://github.com/InfoZen-git/Klyr-optimizer',
         icon: 'github',
       },
-    ],
-    highlights: [
-      { value: '40', label: 'Optimisations' },
-      { value: '5', label: 'Modules' },
-      { value: 'FR / EN', label: 'Langues' },
     ],
   },
   {
     id: 'homelab',
     title: 'Homelab',
-    kind: 'Infrastructure',
-    status: 'live',
-    span: 6,
-    visual: 'architecture',
+    kind: 'Réseau et serveurs, à la maison',
+    visual: 'homelab',
     summary:
-      "Mon terrain de jeu réseau à la maison. Une Livebox 7 en tête de pont, un switch stacké pour la distribution et un TP-Link Archer AX3000 en Wi-Fi 6. Derrière, un Raspberry Pi 4B et un serveur ZimaOS font tourner sept services en Docker : DNS filtrant, supervision, domotique, bot Discord, API de métriques et un modèle IA local sur GPU. Le tout joignable à distance par Tailscale, avec un Arduino Uno R4 WiFi en dashboard physique.",
-    tags: ['Docker', 'Réseau', 'Self-hosting', 'Tailscale', 'FastAPI'],
+      "Une Livebox 7, un switch stacké, un Archer AX3000 pour le Wi-Fi, et derrière deux machines qui font tourner sept services sous Docker. Choisis un trajet pour voir par où ça passe.",
     links: [],
-    highlights: [
-      { value: '2', label: 'Hôtes Docker' },
-      { value: '7', label: 'Services' },
-      { value: 'Tailscale', label: 'Accès distant' },
-      { value: 'Wi-Fi 6', label: 'Archer AX3000' },
-    ],
   },
 ]
 
+/** Chiffres de la carte Klyr, repris du README du dépôt (v2.5.0). */
+export const klyr = {
+  modules: [
+    { name: 'Réseau', count: 9 },
+    { name: 'Gaming / FPS', count: 8 },
+    { name: 'Vieux PC', count: 7 },
+    { name: 'Nettoyage', count: 7 },
+    { name: 'Confidentialité', count: 7 },
+    { name: 'Streaming / Création', count: 6 },
+  ],
+  news: [
+    'Profils en 1 clic : gaming, performance, vie privée, équilibré',
+    'Désinstallation par lot des applications du Windows Store',
+    'Recherche des gros fichiers et des doublons',
+    'Rapport de santé avec un bouton pour corriger',
+  ],
+  benchmark: '3DMark : 14 681 avant, 15 058 après le module Gaming (Ryzen 5 9600X, RTX 5060 Ti).',
+}
+
 /**
- * Architecture du homelab, rendue par HomelabArchitecture.jsx.
- * `nodes` : coordonnées du centre dans la viewBox 960 × 430 du schéma.
- * `links` : `dashed: true` pour une liaison logique (VPN, HTTP applicatif).
+ * Homelab, rendu par HomelabRoutes.jsx dans une viewBox 960 × 400.
+ * `services` : ce qui tourne dans Docker sur chaque machine.
+ * `routes` : trajets animés. `hops` liste les éléments traversés dans l'ordre,
+ * `segments` les tracés SVG, dessinés l'un après l'autre.
  */
 export const homelab = {
-  nodes: {
-    internet: { x: 250, y: 30, w: 108, h: 34, lines: ['Internet'], tone: 'muted' },
-    remote: { x: 706, y: 30, w: 150, h: 34, lines: ['Appareils distants'], tone: 'muted' },
-    livebox: { x: 250, y: 114, w: 168, h: 40, lines: ['Livebox 7', 'routeur'], tone: 'accent' },
-    zima: { x: 200, y: 208, w: 178, h: 44, lines: ['Serveur ZimaOS', 'Docker'], tone: 'accent' },
-    rpi: { x: 664, y: 208, w: 188, h: 44, lines: ['Raspberry Pi 4B', 'Docker'], tone: 'accent' },
-    negociateur: {
-      x: 66,
-      y: 312,
-      w: 122,
-      h: 44,
-      lines: ['Négociateur IA', 'Ollama / GPU'],
-      tone: 'electric',
-    },
-    homeassistant: {
-      x: 196,
-      y: 312,
-      w: 122,
-      h: 44,
-      lines: ['Home Assistant', 'domotique'],
-      tone: 'electric',
-    },
-    agent: {
-      x: 326,
-      y: 312,
-      w: 122,
-      h: 44,
-      lines: ['Agent métriques', 'FastAPI'],
-      tone: 'electric',
-    },
-    api: { x: 486, y: 312, w: 122, h: 44, lines: ['API métriques', 'FastAPI'], tone: 'electric' },
-    pihole: { x: 616, y: 312, w: 122, h: 44, lines: ['Pi-hole', 'DNS filtrant'], tone: 'electric' },
-    lebonbot: {
-      x: 746,
-      y: 312,
-      w: 122,
-      h: 44,
-      lines: ['LeBonBot', 'bot Discord'],
-      tone: 'electric',
-    },
-    kuma: { x: 876, y: 312, w: 122, h: 44, lines: ['Uptime Kuma', 'supervision'], tone: 'electric' },
-    arduino: {
-      x: 486,
-      y: 400,
-      w: 156,
-      h: 44,
-      lines: ['Arduino Uno R4 WiFi', 'dashboard physique'],
-      tone: 'muted',
-    },
-  },
-  links: [
-    { from: 'internet', to: 'livebox' },
-    { from: 'livebox', to: 'zima' },
-    { from: 'livebox', to: 'rpi' },
-    { from: 'remote', to: 'rpi', dashed: true, label: 'Tailscale VPN' },
-    { from: 'zima', to: 'negociateur' },
-    { from: 'zima', to: 'homeassistant' },
-    { from: 'zima', to: 'agent' },
-    { from: 'rpi', to: 'api' },
-    { from: 'rpi', to: 'pihole' },
-    { from: 'rpi', to: 'lebonbot' },
-    { from: 'rpi', to: 'kuma' },
-    { from: 'api', to: 'agent', dashed: true, label: 'HTTP', straight: true },
-    { from: 'arduino', to: 'api', dashed: true, label: 'Wi-Fi / HTTP' },
+  devices: [
+    { id: 'internet', label: 'Internet', x: 20, y: 60, w: 120 },
+    { id: 'livebox', label: 'Livebox 7', x: 220, y: 60, w: 130 },
+    { id: 'remote', label: 'Appareil distant', x: 20, y: 145, w: 150 },
+    { id: 'arduino', label: 'Arduino Uno R4', x: 20, y: 335, w: 150 },
   ],
-  /** Même architecture, en liste : c'est cette version qui s'affiche sur mobile. */
-  groups: [
-    {
-      id: 'edge',
-      title: 'Entrée réseau',
-      subtitle: 'Livebox 7, switch stacké, Archer AX3000',
-      items: ['Internet', 'Wi-Fi 6', 'Accès distant par Tailscale'],
-    },
+  hosts: [
     {
       id: 'rpi',
-      title: 'Raspberry Pi 4B',
-      subtitle: 'Docker',
-      items: ['API métriques (FastAPI)', 'Pi-hole (DNS filtrant)', 'LeBonBot (Discord)', 'Uptime Kuma'],
+      label: 'Raspberry Pi 4B',
+      x: 410,
+      services: [
+        { id: 'pihole', label: 'Pi-hole', detail: 'DNS filtrant', y: 200 },
+        { id: 'kuma', label: 'Uptime Kuma', detail: 'supervision', y: 245 },
+        { id: 'lebonbot', label: 'LeBonBot', detail: 'bot Discord', y: 290 },
+        { id: 'api', label: 'API métriques', detail: '', y: 335 },
+      ],
     },
     {
       id: 'zima',
-      title: 'Serveur ZimaOS',
-      subtitle: 'Docker',
-      items: ['Négociateur IA (Ollama / GPU)', 'Home Assistant', 'Agent métriques (FastAPI)'],
+      label: 'Serveur ZimaOS',
+      x: 710,
+      services: [
+        { id: 'negociateur', label: 'Négociateur IA', detail: 'Ollama', y: 200 },
+        { id: 'homeassistant', label: 'Home Assistant', detail: 'domotique', y: 245 },
+        { id: 'agent', label: 'Agent métriques', detail: '', y: 335 },
+      ],
+    },
+  ],
+  cables: [
+    'M140 60 H220',
+    'M350 60 H732 V335',
+    'M432 60 V335',
+    'M170 145 H432',
+    'M170 335 H432',
+    'M640 335 H732',
+  ],
+  routes: [
+    {
+      id: 'dns',
+      label: 'Bloquer une pub',
+      hops: ['livebox', 'rpi', 'pihole'],
+      segments: ['M350 60 H432 V200'],
+      caption: 'Les requêtes DNS de la maison passent par Pi-hole, qui écarte les domaines publicitaires.',
     },
     {
-      id: 'edge-device',
-      title: 'Périphérique',
-      subtitle: 'Arduino Uno R4 WiFi',
-      items: ['Dashboard physique', 'Remontée Wi-Fi / HTTP'],
+      id: 'metrics',
+      label: 'Afficher les métriques',
+      hops: ['arduino', 'api', 'agent'],
+      segments: ['M170 335 H432', 'M640 335 H732'],
+      caption: "L'écran de l'Arduino interroge l'API du Raspberry, qui demande ses mesures au serveur ZimaOS.",
+    },
+    {
+      id: 'vpn',
+      label: 'Se connecter de dehors',
+      hops: ['remote', 'rpi', 'kuma'],
+      segments: ['M170 145 H432 V245'],
+      caption: "En déplacement, j'entre par le VPN Tailscale, par exemple pour ouvrir Uptime Kuma.",
+    },
+    {
+      id: 'ia',
+      label: "Interroger l'IA locale",
+      hops: ['livebox', 'zima', 'negociateur'],
+      segments: ['M350 60 H732 V200'],
+      caption: 'Le modèle tourne avec Ollama sur la carte graphique du serveur, pas chez un fournisseur cloud.',
     },
   ],
 }
 
-/**
- * Activités et business.
- * TODO : ajuste `status` selon la réalité du moment.
- *   'active' = en cours · 'soon' = à venir · 'past' = arrêté
- */
-export const ventures = [
-  {
-    id: 'saas',
-    icon: 'rocket',
-    title: 'Projet SaaS',
-    kind: 'Produit',
-    status: 'soon',
-    span: 3,
-    summary:
-      "Le gros morceau du moment. Un SaaS en cours de construction, encore confidentiel, sur lequel passe l'essentiel de mon temps de développement.",
-    tags: ['SaaS', 'En construction'],
-  },
+/** Section Business : deux plaques, puis les services rendus. */
+export const saas = {
+  title: 'Projet SaaS',
+  status: 'En développement',
+  summary:
+    "Mon plus gros chantier du moment. Je garde le nom et le sujet pour moi tant qu'il n'y a rien à essayer. L'annonce se fera sur les réseaux InfoZen.",
+}
+
+export const services = [
   {
     id: 'depannage',
-    icon: 'wrench',
     title: 'Dépannage et assistance informatique',
-    kind: 'Prestation',
-    status: 'active',
-    span: 3,
     summary:
-      "Diagnostic, réparation, nettoyage, installation, configuration réseau. J'interviens chez les particuliers et les petites structures, avec l'explication qui va avec.",
-    tags: ['Particuliers', 'TPE', 'Réseau'],
-  },
-  {
-    id: 'nfc',
-    icon: 'nfc',
-    title: 'Cartes NFC avis Google',
-    kind: 'Produit local',
-    status: 'active',
-    span: 3,
-    summary:
-      "Une carte posée sur le comptoir, le client approche son téléphone et arrive directement sur la page d'avis Google du commerce. Simple, physique, et redoutablement efficace pour les commerçants du coin.",
-    tags: ['NFC', 'Commerçants', 'Avis Google'],
+      'Diagnostic, réparation, nettoyage, installation, réseau. Pour les particuliers et les petites entreprises.',
   },
   {
     id: 'hardware',
-    icon: 'cpu',
     title: 'Achat et revente de PC et composants',
-    kind: 'Négoce',
-    status: 'active',
-    span: 3,
-    summary:
-      "Sourcing, test, remise en état et revente de machines et de composants. C'est l'activité qui m'a appris à reconnaître une bonne affaire d'un mauvais deal, et à démonter à peu près tout ce qui se démonte.",
-    tags: ['Hardware', 'Reconditionné', 'Sourcing'],
+    summary: 'Je teste et je remets en état chaque machine avant de la revendre.',
   },
 ]
 
@@ -299,7 +208,7 @@ export const channels = [
     icon: 'youtube',
     name: "Les Astuces d'InfoZen",
     handle: 'YouTube',
-    description: 'Tutos et astuces tech en format long comme en short.',
+    description: 'Des tutos, en format long et en Shorts.',
     // TODO : vérifie le handle exact de la chaîne YouTube.
     href: 'https://www.youtube.com/@LesAstucesdInfoZen',
     accent: '#ff0033',
@@ -309,7 +218,7 @@ export const channels = [
     icon: 'tiktok',
     name: 'TikTok',
     handle: '@infozen_off',
-    description: 'Des astuces tech en moins de 60 secondes, tous les jours.',
+    description: 'Des astuces tech en format court.',
     href: 'https://www.tiktok.com/@infozen_off',
     accent: '#25f4ee',
   },
@@ -318,7 +227,7 @@ export const channels = [
     icon: 'instagram',
     name: 'Instagram',
     handle: '@infozen_off',
-    description: 'Les coulisses, le homelab et les formats courts.',
+    description: 'Les mêmes formats courts, et le homelab.',
     href: 'https://www.instagram.com/infozen_off',
     accent: '#e1306c',
   },
@@ -327,9 +236,8 @@ export const channels = [
     icon: 'discord',
     name: 'Discord',
     handle: 'Communauté InfoZen',
-    description: 'Entraide, retours sur les projets et discussions tech.',
-    // TODO : remplace par ton lien d'invitation Discord permanent.
-    href: 'https://discord.gg/infozen',
+    description: 'Pour poser une question ou signaler un bug dans Klyr.',
+    href: 'https://discord.com/invite/nPWU9cW3NG',
     accent: '#5865f2',
   },
 ]
@@ -349,11 +257,10 @@ export const socials = [
     label: 'Instagram',
     href: 'https://www.instagram.com/infozen_off',
   },
-  { id: 'discord', icon: 'discord', label: 'Discord', href: 'https://discord.gg/infozen' },
+  { id: 'discord', icon: 'discord', label: 'Discord', href: 'https://discord.com/invite/nPWU9cW3NG' },
 ]
 
 export const contact = {
-  heading: 'On construit quelque chose ensemble ?',
-  description:
-    "Collaboration, partenariat, prestation, question technique ou simple bonjour : le plus rapide reste le Discord, mais l'e-mail fonctionne très bien aussi.",
+  heading: 'Me contacter',
+  description: "Pour un dépannage, un partenariat ou une question : par e-mail ou sur le Discord.",
 }

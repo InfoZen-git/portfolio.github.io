@@ -7,7 +7,6 @@ import { fadeUp, viewportOnce } from '../../lib/motion'
  * Utilisée partout pour garder un timing homogène.
  *
  *   <Reveal delay={0.1}>…</Reveal>
- *   <Reveal as="li" variants={scaleIn}>…</Reveal>
  */
 export default function Reveal({
   as = 'div',

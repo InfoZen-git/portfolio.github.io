@@ -4,8 +4,7 @@ Site portfolio personnel d'Octave (**InfoZen**) : créateur de contenu tech,
 développeur, passionné de homelab et entrepreneur.
 
 Thème sombre neutre, un seul accent bleu acier employé par petites touches,
-animations Framer Motion partout (entrée de page, révélations au scroll, halo
-qui suit le curseur, cascades).
+animations Framer Motion (entrée de page, révélations au scroll, trajets du homelab).
 
 ## Stack
 
@@ -54,11 +53,11 @@ src/
 ├── hooks/
 │   └── useActiveSection.js   ← surlignage actif de la navigation
 └── components/
-    ├── background/           ← particules, dégradés animés, grille
+    ├── background/           ← particules du hero
     ├── layout/               ← navbar, footer, barre de progression, rideau d'entrée
     ├── sections/             ← Hero, About, Projects, Business, Content, Contact
     │   └── visuals/          ← illustrations animées des cartes projet
-    └── ui/                   ← Section, Reveal, SpotlightCard, Terminal…
+    └── ui/                   ← Section, Reveal, MagneticButton, Marquee…
 ```
 
 ## Modifier le contenu
@@ -66,12 +65,10 @@ src/
 Tout passe par **`src/data/site.js`**, aucun texte n'est écrit en dur dans les
 composants.
 
-- **Ajouter un projet** : une entrée dans `projects`.
-  Le champ `span` fixe sa largeur sur la grille de 6 colonnes : `6` pleine
-  largeur, `3` une moitié, `2` un tiers.
-  `status: 'soon'` affiche la carte en pointillés avec le badge « Bientôt ».
-- **Ajouter un business** : une entrée dans `ventures`, avec son `status`
-  (`active`, `soon` ou `past`) et son `span`.
+- **Projets** : tableau `projects`. La carte Klyr lit ses chiffres dans `klyr`,
+  à mettre à jour à chaque version du logiciel.
+- **Business** : `saas` pour la plaque du SaaS, `services` pour les lignes
+  du dessous. La plaque InfoZen reprend les liens de `channels`.
 - **Ajouter un réseau** : une entrée dans `channels` (section Contenu) et/ou
   `socials` (hero, contact, footer).
 - **Icônes d'interface** : les champs `icon` sont des clés du registre
@@ -87,12 +84,12 @@ composants.
 
 ### Illustrations des cartes projet
 
-Le champ `visual` d'un projet référence un composant de
-`src/components/sections/visuals/`, enregistré dans l'objet `visuals` de
-`ProjectCard.jsx` :
+Le champ `visual` d'un projet désigne un composant de
+`src/components/sections/visuals/`, enregistré dans `ProjectCard.jsx` :
 
-- `checklist` : liste à cocher animée, alimentée par le tableau `features`
-- `architecture` : schéma animé du homelab (SVG sur desktop, liste sur mobile)
+- `klyr` : capture de l'application, modules et nouveautés
+- `homelab` : trajets animés entre les machines (`homelab.routes`), en liste
+  sous 1024px
 
 ## Personnaliser le thème
 
@@ -124,18 +121,6 @@ tous deux sous le seuil de 4,5:1.
 
 ## Accessibilité et performance
 
-Mesuré dans Chromium à 1440px et 390px, après déroulement complet de la page :
-
-| Contrôle                          | Résultat            |
-| --------------------------------- | ------------------- |
-| Contraste du texte (seuil 4,5:1)  | 0 échec             |
-| Cibles tactiles (seuil 44×44)     | 0 échec             |
-| Contrôles sans nom accessible     | 0                   |
-| Texte sous 12px                   | 0                   |
-| Défilement horizontal             | 0px                 |
-| CLS (seuil 0,1)                   | 0,000               |
-| Animations infinies en `reduce`   | 0                   |
-
 - `prefers-reduced-motion` est respecté partout : le rideau d'entrée est ignoré,
   les particules deviennent statiques et les boucles infinies sont coupées.
 - Le canvas de particules se met en pause quand l'onglet passe en arrière-plan.
@@ -146,11 +131,4 @@ Mesuré dans Chromium à 1440px et 390px, après déroulement complet de la page
 
 ## À compléter
 
-Deux valeurs restent des espaces réservés, marquées `TODO` dans
-`src/data/site.js` :
-
-- le lien d'invitation Discord
-- le handle exact de la chaîne YouTube
-
-Le champ `status` de chaque entrée du tableau `ventures` est à ajuster selon la
-réalité du moment : `active`, `soon` ou `past`.
+Le handle exact de la chaîne YouTube, marqué `TODO` dans `src/data/site.js`.

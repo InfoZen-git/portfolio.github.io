@@ -1,8 +1,5 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import GradientMesh from '../background/GradientMesh'
-import GridOverlay from '../background/GridOverlay'
 import ParticleField from '../background/ParticleField'
 import MagneticButton from '../ui/MagneticButton'
 import { getIcon } from '../ui/icons'
@@ -60,9 +57,7 @@ export default function Hero() {
         style={reduceMotion ? undefined : { y: backgroundY, scale: backgroundScale }}
         className="absolute inset-0"
       >
-        <GradientMesh />
         <ParticleField />
-        <GridOverlay />
         <div className="absolute inset-0 bg-gradient-to-b from-void/20 via-transparent to-void" />
       </motion.div>
 
@@ -74,29 +69,12 @@ export default function Hero() {
         variants={stagger(0.12, INTRO_DELAY)}
         className="relative z-10 flex w-full max-w-4xl flex-col items-center text-center"
       >
-        {/* Badge de disponibilité */}
-        <motion.div
-          variants={{
-            hidden: { opacity: 0, y: -12 },
-            show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } },
-          }}
-          className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 backdrop-blur-md"
-        >
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-pulse-ring rounded-full bg-success" />
-            <span className="relative inline-flex size-2 rounded-full bg-success" />
-          </span>
-          <span className="text-xs font-medium tracking-wide text-slate-300">
-            {profile.availability}
-          </span>
-        </motion.div>
-
         <motion.p
           variants={{
             hidden: { opacity: 0, y: 14 },
             show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeOut } },
           }}
-          className="mb-5 font-mono text-xs tracking-[0.3em] text-muted uppercase sm:text-sm"
+          className="mb-5 text-base text-slate-300 sm:text-lg"
         >
           {profile.role}
         </motion.p>
@@ -115,7 +93,7 @@ export default function Hero() {
               transition: { duration: 0.8, ease: easeOut, delay: INTRO_DELAY + 0.55 },
             },
           }}
-          className="mt-4 font-mono text-xs tracking-[0.4em] text-muted uppercase"
+          className="mt-4 text-sm text-muted"
         >
           by {profile.firstName}
         </motion.p>
@@ -148,10 +126,9 @@ export default function Hero() {
         >
           <MagneticButton
             href="#projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-slate-100 px-6 py-3 text-sm font-semibold text-void transition-colors duration-300 hover:bg-white"
+            className="inline-flex items-center rounded-full bg-slate-100 px-6 py-3 text-sm font-semibold text-void transition-colors duration-300 hover:bg-white"
           >
             Voir mes projets
-            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </MagneticButton>
 
           <MagneticButton
@@ -164,7 +141,7 @@ export default function Hero() {
 
         {/* Réseaux */}
         <motion.ul
-          variants={stagger(0.07, INTRO_DELAY + 1)}
+          variants={stagger(0.07, 0.5)}
           className="mt-12 flex items-center gap-3"
         >
           {socials.map((social) => {
@@ -193,30 +170,6 @@ export default function Hero() {
             )
           })}
         </motion.ul>
-      </motion.div>
-
-      {/* Indicateur de scroll */}
-      <motion.div
-        style={reduceMotion ? undefined : { opacity: contentOpacity }}
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
-      >
-        <motion.a
-          href="#about"
-          aria-label="Aller à la section À propos"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: INTRO_DELAY + 1.5, duration: 0.8 }}
-          className="block p-2 text-muted transition-colors duration-300 hover:text-slate-300"
-        >
-          <motion.span
-            animate={reduceMotion ? undefined : { y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="flex flex-col items-center gap-2"
-          >
-            <span className="font-mono text-xs tracking-[0.25em] uppercase">Scroll</span>
-            <ArrowDown className="size-4" />
-          </motion.span>
-        </motion.a>
       </motion.div>
     </section>
   )
