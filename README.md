@@ -1,134 +1,83 @@
 # Portfolio · Octave / InfoZen
 
-Site portfolio personnel d'Octave (**InfoZen**) : créateur de contenu tech,
-développeur, passionné de homelab et entrepreneur.
+Portfolio d'Octave, étudiant en BTS CIEL et technicien informatique en
+alternance : parcours, compétences, projets, homelab et InfoZen.
 
-Thème sombre neutre, un seul accent bleu acier employé par petites touches,
-animations Framer Motion (entrée de page, révélations au scroll, trajets du homelab).
+En ligne : <https://infozen-git.github.io/portfolio.github.io/>
 
-## Stack
-
-| Outil                  | Rôle                                       |
-| ---------------------- | ------------------------------------------ |
-| React 19               | Composants                                 |
-| Vite 8                 | Dev server et build                        |
-| Tailwind CSS 4         | Styles, via le plugin `@tailwindcss/vite`  |
-| Framer Motion 13       | Toutes les animations                      |
-| lucide-react           | Icônes d'interface                         |
-
-## Voir le site
-
-Le dépôt ne contient que le code source : rien n'est visible tant que le site
-n'est pas lancé ou déployé.
-
-**En local :**
+## Lancer le site
 
 ```bash
 npm install
-npm run dev      # serveur de développement, http://localhost:5173
+npm run dev      # http://localhost:5173
 npm run build    # build de production dans dist/
 npm run preview  # prévisualise le build
 ```
 
-**En ligne :** le workflow `.github/workflows/deploy.yml` publie le site sur
-GitHub Pages à chaque push. Pour l'activer, une seule chose à faire dans
-l'interface GitHub : `Settings` › `Pages` › `Source` › **GitHub Actions**.
-Tant que ce réglage n'est pas exactement sur « GitHub Actions », l'étape de
-déploiement échoue avec une erreur 404, même si le build a réussi.
-
-Le workflow déduit tout seul le chemin de base à partir du nom du dépôt, donc
-un renommage ne casse rien :
-
-| Nom du dépôt              | URL du site                                        |
-| ------------------------- | -------------------------------------------------- |
-| `infozen-git.github.io`   | `https://infozen-git.github.io/`                     |
-| n'importe quel autre nom  | `https://infozen-git.github.io/<nom-du-depot>/`      |
-
-## Structure
-
-```
-src/
-├── data/site.js              ← tout le contenu du site
-├── lib/motion.js             ← variantes Framer Motion partagées
-├── hooks/
-│   └── useActiveSection.js   ← surlignage actif de la navigation
-└── components/
-    ├── background/           ← particules du hero
-    ├── layout/               ← navbar, footer, barre de progression, rideau d'entrée
-    ├── sections/             ← Hero, About, Projects, Business, Content, Contact
-    │   └── visuals/          ← illustrations animées des cartes projet
-    └── ui/                   ← Section, Reveal, MagneticButton, Marquee…
-```
+React 19, Vite 8, Tailwind CSS 4 et Framer Motion. Aucun service externe n'est
+appelé au chargement : polices et images sont dans le dépôt.
 
 ## Modifier le contenu
 
-Tout passe par **`src/data/site.js`**, aucun texte n'est écrit en dur dans les
-composants.
+Les textes et les données vivent dans `src/data/`, un sujet par fichier :
 
-- **Projets** : tableau `projects`. La carte Klyr lit ses chiffres dans `klyr`,
-  à mettre à jour à chaque version du logiciel.
-- **Business** : `saas` pour la plaque du SaaS, `services` pour les lignes
-  du dessous. La plaque InfoZen reprend les liens de `channels`.
-- **Ajouter un réseau** : une entrée dans `channels` (section Contenu) et/ou
-  `socials` (hero, contact, footer).
-- **Icônes d'interface** : les champs `icon` sont des clés du registre
-  `src/components/ui/icons.jsx`. Pour en ajouter une, complète l'objet `icons`.
-- **Logos de la bande « Ce que j'utilise »** : le tableau `about.stack` contient
-  des clés du registre `src/components/ui/techIcons.js`. Pour ajouter une
-  technologie, copie son champ `path` depuis simpleicons.org dans `techIcons`,
-  puis référence sa clé dans `about.stack`.
+| Fichier       | Contenu                                                        |
+| ------------- | -------------------------------------------------------------- |
+| `profile.js`  | Identité, navigation, parcours, compétences, réseaux, CV       |
+| `projects.js` | Fiche Klyr (version, chiffres, liens) et les autres projets    |
+| `homelab.js`  | Inventaire des machines et parcours de démonstration           |
+| `content.js`  | Vidéos mises en avant, InfoZen, projet SaaS                    |
 
-  Les tracés viennent de simple-icons (licence CC0). Le paquet ne distribue plus
-  les marques Microsoft : Windows est donc un glyphe géométrique dessiné à la
-  main, et C# est représenté par le logo .NET.
+- **CV** : déposer le PDF dans `public/`, puis écrire son nom dans `cv`
+  (`profile.js`). Le bouton de téléchargement apparaît tout seul.
+- **Compétence** : la ranger dans un ou plusieurs contextes (`work`, `personal`,
+  `training`, `learning`). Son logo s'affiche si son nom existe dans `src/components/ui/techIcons.js`.
+- **Vidéo** : ajouter la miniature dans `src/assets/videos/` et l'entrée dans
+  `videos`. La première est mise en avant.
+- **Abonnés TikTok** : changer `followers` et `date` dans `tiktok` (`content.js`).
+- **Homelab** : ne jamais publier d'adresse IP, de port ni de nom d'hôte.
 
-### Illustrations des cartes projet
+## Build et référencement
 
-Le champ `visual` d'un projet désigne un composant de
-`src/components/sections/visuals/`, enregistré dans `ProjectCard.jsx` :
+`vite.config.js` contient deux petits plugins :
 
-- `klyr` : capture de l'application, modules et nouveautés
-- `homelab` : trajets animés entre les machines (`homelab.routes`), en liste
-  sous 1024px
+- `prerender` écrit la page déjà rendue dans `index.html`, lisible sans
+  JavaScript et par les moteurs de recherche ;
+- `seo` génère l'adresse canonique, les données structurées, `robots.txt` et
+  `sitemap.xml`.
 
-## Personnaliser le thème
+### robots.txt et sitemap
 
-Les jetons de design (couleurs, polices, animations) sont regroupés dans le bloc
-`@theme` en haut de `src/index.css`. Changer `--color-accent` suffit à re-teinter
-tout le site.
+Le site est servi dans un sous-dossier (`/portfolio.github.io/`). Les moteurs ne
+lisent `robots.txt` qu'à la racine du domaine : le nôtre est donc ignoré, et le
+sitemap qu'il annonce n'est pas découvert tout seul. Rien n'est bloqué pour
+autant. Il suffit de déclarer le sitemap à la main, après la mise en ligne :
 
-La palette suit une règle simple : les surfaces sont neutres, un seul accent
-existe, et il ne sert que par petites touches (numéros de section, quelques
-icônes, la marque). Les boutons principaux sont des aplats clairs, pas des
-dégradés colorés, et aucune ombre n'est teintée. C'est ce qui distingue un
-rendu sobre d'un rendu criard.
+1. Ouvrir [Google Search Console](https://search.google.com/search-console) et
+   ajouter une propriété de type **Préfixe de l'URL** :
+   `https://infozen-git.github.io/portfolio.github.io/`.
+2. Choisir la validation par **fichier HTML**, déposer le fichier fourni par
+   Google dans `public/`, publier, puis cliquer sur **Valider**. Garder ce
+   fichier dans le dépôt, sinon la validation est perdue.
+3. Dans **Sitemaps**, saisir `sitemap.xml` et envoyer.
+4. Dans **Inspection de l'URL**, coller l'adresse du site et demander
+   l'indexation.
 
-| Jeton                 | Rôle                                    |
-| --------------------- | --------------------------------------- |
-| `--color-void`        | Fond de page                            |
-| `--color-abyss`       | Surfaces surélevées                     |
-| `--color-panel`       | Cartes                                  |
-| `--color-hairline`    | Séparateurs                             |
-| `--color-accent`      | Accent, par petites touches uniquement  |
-| `--color-accent-deep` | Variante sombre du même bleu            |
-| `--color-muted`       | Texte tertiaire (le plus sombre lisible) |
-| `--color-success`     | Statut « en ligne » et « en cours »     |
+Un dépôt nommé `infozen-git.github.io`, ou un domaine personnel, placerait le
+site à la racine et lèverait cette limite.
 
-Échelle de texte, du plus fort au plus discret : `text-white`, `text-slate-300`,
-`text-slate-400`, `text-muted`. Ne pas descendre sous `text-muted` pour du
-texte : `slate-500` tombe à 4,11:1 et `slate-600` à 2,58:1 sur le fond de page,
-tous deux sous le seuil de 4,5:1.
+`public/og.jpg`, l'image de partage, est une capture de l'accueil en 1200 × 630.
 
-## Accessibilité et performance
+## Mise en ligne
 
-- `prefers-reduced-motion` est respecté partout : le rideau d'entrée est ignoré,
-  les particules deviennent statiques et les boucles infinies sont coupées.
-- Le canvas de particules se met en pause quand l'onglet passe en arrière-plan.
-- Navigation au clavier avec anneaux de focus visibles.
-- Toute la palette Tailwind est servie en `oklch` : un contrôle de contraste
-  écrit avec une regex `rgb()` ignore silencieusement la quasi-totalité des
-  couleurs. Résoudre la couleur via un canvas avant de calculer un ratio.
+`.github/workflows/deploy.yml` publie le site sur GitHub Pages à chaque push sur
+`main`. Le chemin de base est déduit du nom du dépôt.
 
-## À compléter
+## Thème
 
-Le handle exact de la chaîne YouTube, marqué `TODO` dans `src/data/site.js`.
+Couleurs et polices sont dans le bloc `@theme` de `src/index.css`. Les surfaces
+sont neutres et un seul accent, bleu acier, sert par petites touches.
+
+## Crédits
+
+Logos : simple-icons (CC0). Polices : Inter et Space Grotesk (SIL OFL 1.1).

@@ -1,5 +1,19 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 /* ------------------------------------------------------------------
    Design tokens : tweak these to re-skin the whole site.
 ------------------------------------------------------------------ */
@@ -24,17 +38,13 @@
   /* Typography */
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Motion */
-  --animate-marquee: marquee 38s linear infinite;
+  --animate-letter: letter 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 
-  @keyframes marquee {
+  @keyframes letter {
     from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
+      transform: translateY(110%);
     }
   }
 }
@@ -95,15 +105,9 @@
     *::before,
     *::after {
       animation-duration: 0.001ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
     }
   }
-}
-
-/* ------------------------------------------------------------------
-   Reusable component classes
------------------------------------------------------------------- */
-@utility mask-fade-x {
-  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
 }

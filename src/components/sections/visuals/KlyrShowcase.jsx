@@ -1,63 +1,83 @@
-import { motion } from 'framer-motion'
+import { Download } from 'lucide-react'
 import dashboard from '../../../assets/klyr-dashboard.webp'
-import { klyr } from '../../../data/site'
-import { easeOut, viewportOnce } from '../../../lib/motion'
+import { klyr } from '../../../data/projects'
+import Button from '../../ui/Button'
+import Reveal from '../../ui/Reveal'
+import { getIcon } from '../../ui/icons'
+import ProjectFacts from '../ProjectFacts'
 
-/** Vraie capture de Klyr, puis le détail des modules et de la dernière version. */
+const Github = getIcon('github')
+const total = klyr.modules.reduce((sum, module) => sum + module.count, 0)
+const points = (value) => value.toLocaleString('fr-FR')
+
 export default function KlyrShowcase() {
-  const most = Math.max(...klyr.modules.map((module) => module.count))
-
   return (
-    <>
-      <figure>
+    <article className="mt-14 pb-14">
+      <Reveal className="lg:grid lg:grid-cols-[20rem_1fr] lg:gap-16">
+        <div>
+          <h3 className="font-display text-4xl font-semibold text-white">{klyr.name}</h3>
+          <p className="mt-2 text-sm text-accent">
+            {klyr.state}, version {klyr.version}
+          </p>
+        </div>
+        <div className="mt-5 lg:mt-0">
+          <p className="text-lg leading-relaxed text-slate-200 sm:text-xl">{klyr.summary}</p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Button href={klyr.download}>
+              <Download aria-hidden="true" className="size-4" />
+              Télécharger Klyr
+            </Button>
+            <Button href={klyr.source} variant="secondary">
+              <Github className="size-4" />
+              Voir le code sur GitHub
+            </Button>
+          </div>
+          <p className="mt-4 text-sm text-muted">{klyr.license}</p>
+        </div>
+      </Reveal>
+
+      <Reveal as="figure" className="mt-12">
         <img
           src={dashboard}
           width="1399"
           height="912"
           loading="lazy"
-          alt="Tableau de bord de Klyr : score de performance, charge du processeur, mémoire, disque et carte graphique"
+          alt="Tableau de bord de Klyr : score de performance, charge du processeur, mémoire, disque et carte graphique"
           className="h-auto w-full rounded-lg border border-white/10"
         />
         <figcaption className="mt-3 text-sm text-muted">
-          Le tableau de bord, capturé sur la v2.3.
+          Le tableau de bord, capturé sur la version 2.3. L'interface actuelle peut différer.
         </figcaption>
-      </figure>
+      </Reveal>
 
-      <div className="mt-8 grid gap-10 md:grid-cols-2">
+      <Reveal className="mt-10 grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-16">
         <div>
-          <h4 className="font-medium text-white">Les 44 réglages, par module</h4>
-          <ul className="mt-4 space-y-3 text-sm text-slate-300">
-            {klyr.modules.map((module, index) => (
-              <li key={module.name}>
-                <span className="flex justify-between">
-                  {module.name}
-                  <span className="tabular-nums">{module.count}</span>
-                </span>
-                <motion.span
-                  aria-hidden="true"
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: module.count / most }}
-                  viewport={viewportOnce}
-                  transition={{ duration: 0.8, ease: easeOut, delay: index * 0.06 }}
-                  className="mt-1.5 block h-0.5 origin-left bg-accent"
-                />
+          <ProjectFacts project={klyr} />
+          <h4 className="mt-8 text-sm text-muted">Vie privée et connexions</h4>
+          <p className="mt-1 leading-relaxed text-slate-300">{klyr.network}</p>
+        </div>
+
+        <div className="lg:mt-6">
+          <h4 className="text-sm text-muted">Les {total} optimisations, par module</h4>
+          <ul className="mt-2 divide-y divide-white/10 border-y border-white/10 text-slate-200">
+            {klyr.modules.map((module) => (
+              <li key={module.name} className="flex justify-between py-2">
+                {module.name}
+                <span className="text-slate-400 tabular-nums">{module.count}</span>
               </li>
             ))}
           </ul>
-        </div>
 
-        <div>
-          <h4 className="font-medium text-white">Nouveau dans la 2.5</h4>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-300 marker:text-muted">
-            {klyr.news.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm leading-relaxed text-muted">
-            {klyr.benchmark} Le gain dépend de la machine.
+          <h4 className="mt-8 text-sm text-muted">Un test sous 3DMark</h4>
+          <p className="mt-1 font-display text-2xl font-semibold text-white tabular-nums">
+            {points(klyr.benchmark.before)} à {points(klyr.benchmark.after)}
+          </p>
+          <p className="mt-1 text-slate-300">{klyr.benchmark.gain}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Mesuré sur {klyr.benchmark.setup}. Le résultat dépend de la machine et n'est pas garanti.
           </p>
         </div>
-      </div>
-    </>
+      </Reveal>
+    </article>
   )
 }

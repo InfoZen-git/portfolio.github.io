@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-import { nav } from '../../data/site'
+import { nav } from '../../data/profile'
 import useActiveSection from '../../hooks/useActiveSection'
 import { easeOut } from '../../lib/motion'
 
@@ -13,20 +13,22 @@ export default function Navbar() {
   const { scrollY } = useScroll()
   const active = useActiveSection(sectionIds)
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = (event) => event.key === 'Escape' && setMenuOpen(false)
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [menuOpen])
+
   useMotionValueEvent(scrollY, 'change', (value) => setScrolled(value > 40))
 
   return (
     <>
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: easeOut, delay: 0.2 }}
-        className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6"
-      >
+      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
         <nav
           className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
             scrolled
-              ? 'border-white/10 bg-abyss/70 shadow-lg shadow-black/40 backdrop-blur-xl'
+              ? 'border-white/10 bg-abyss/95 shadow-lg shadow-black/40 backdrop-blur-xl'
               : 'border-transparent bg-transparent'
           }`}
         >
@@ -38,11 +40,12 @@ export default function Navbar() {
             Info<span className="text-accent">Zen</span>
           </a>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
+                  aria-current={active === item.id ? 'true' : undefined}
                   className={`relative block rounded-full px-3.5 py-3 text-sm transition-colors duration-300 ${
                     active === item.id ? 'text-white' : 'text-slate-400 hover:text-slate-200'
                   }`}
@@ -60,39 +63,28 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-2">
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              className="hidden rounded-full border border-white/12 px-4 py-3 text-sm font-medium text-slate-300 transition-colors duration-300 hover:border-white/25 hover:text-white sm:block"
-            >
-              Me contacter
-            </motion.a>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              aria-expanded={menuOpen}
-              className="flex size-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 md:hidden"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={menuOpen ? 'close' : 'open'}
-                  initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
-                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                  exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex"
-                >
-                  {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-                </motion.span>
-              </AnimatePresence>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={menuOpen}
+            className="flex size-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 lg:hidden"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={menuOpen ? 'close' : 'open'}
+                initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
+                transition={{ duration: 0.2 }}
+                className="flex"
+              >
+                {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+              </motion.span>
+            </AnimatePresence>
+          </button>
         </nav>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {menuOpen && (
@@ -101,7 +93,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-void/90 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-void/95 backdrop-blur-xl lg:hidden"
             onClick={() => setMenuOpen(false)}
           >
             <motion.ul
@@ -112,7 +104,7 @@ export default function Navbar() {
                 hidden: {},
                 show: { transition: { staggerChildren: 0.06, delayChildren: 0.12 } },
               }}
-              className="flex h-full flex-col items-center justify-center gap-2 px-8"
+              className="flex min-h-full flex-col items-center justify-center gap-2 px-8 py-24"
             >
               {nav.map((item) => (
                 <motion.li
@@ -126,7 +118,7 @@ export default function Navbar() {
                   <a
                     href={`#${item.id}`}
                     onClick={() => setMenuOpen(false)}
-                    className="block w-full rounded-xl border border-white/5 px-6 py-4 text-center font-display text-2xl font-medium text-slate-200 transition-colors duration-300 hover:border-white/20 hover:text-white"
+                    className="block w-full rounded-xl border border-white/5 px-6 py-3 text-center font-display text-xl font-medium text-slate-200 transition-colors duration-300 hover:border-white/20 hover:text-white"
                   >
                     {item.label}
                   </a>

@@ -1,37 +1,36 @@
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
-import PageIntro from './components/layout/PageIntro'
 import ScrollProgress from './components/layout/ScrollProgress'
 import Hero from './components/sections/Hero'
-import About from './components/sections/About'
+import Journey from './components/sections/Journey'
+import Skills from './components/sections/Skills'
 import Projects from './components/sections/Projects'
-import Business from './components/sections/Business'
+import Homelab from './components/sections/Homelab'
+import Ventures from './components/sections/Ventures'
 import Content from './components/sections/Content'
 import Contact from './components/sections/Contact'
 
 export default function App() {
   return (
     <>
-      <PageIntro />
+      <a
+        href="#parcours"
+        className="fixed top-2 left-2 z-[70] -translate-y-20 rounded-full bg-slate-100 px-5 py-3 text-sm font-semibold text-void focus:translate-y-0"
+      >
+        Aller au contenu
+      </a>
       <ScrollProgress />
       <Navbar />
-
-      <main className="relative">
+      <main>
         <Hero />
-
-        {/* Séparateur lumineux entre le hero et le reste de la page */}
-        <div
-          aria-hidden="true"
-          className="mx-auto h-px max-w-6xl bg-gradient-to-r from-transparent via-white/10 to-transparent"
-        />
-
-        <About />
+        <Journey />
+        <Skills />
         <Projects />
-        <Business />
+        <Homelab />
+        <Ventures />
         <Content />
         <Contact />
       </main>
-
       <Footer />
     </>
   )

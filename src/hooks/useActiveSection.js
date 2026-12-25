@@ -1,45 +1,25 @@
 import { useEffect, useState } from 'react'
 
-/**
- * Renvoie l'id de la section actuellement la plus visible à l'écran.
- * Sert au surlignage actif de la navigation.
- */
-export default function useActiveSection(ids, options) {
-  const [active, setActive] = useState(ids[0])
+/** Id de la section qui croise le milieu de l'écran, ou null (accueil). */
+export default function useActiveSection(ids) {
+  const [active, setActive] = useState(null)
 
   useEffect(() => {
-    const elements = ids.map((id) => document.getElementById(id)).filter(Boolean)
-    if (elements.length === 0) return
-
-    const ratios = new Map()
-
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0)
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) setActive(target.id)
+          else setActive((current) => (current === target.id ? null : current))
         }
-
-        let best = null
-        let bestRatio = 0
-        for (const [id, ratio] of ratios) {
-          if (ratio > bestRatio) {
-            best = id
-            bestRatio = ratio
-          }
-        }
-        if (best) setActive(best)
       },
-      {
-        threshold: [0.15, 0.35, 0.6, 0.85],
-        rootMargin: '-15% 0px -35% 0px',
-        ...options,
-      },
+      { rootMargin: '-50% 0px -50% 0px' },
     )
-
-    elements.forEach((element) => observer.observe(element))
+    for (const id of ids) {
+      const element = document.getElementById(id)
+      if (element) observer.observe(element)
+    }
     return () => observer.disconnect()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ids.join(',')])
+  }, [ids])
 
   return active
 }
