@@ -1,71 +1,37 @@
-import { motion } from 'framer-motion'
-import { Mail } from 'lucide-react'
+import { Download, Mail } from 'lucide-react'
+import Button from '../ui/Button'
+import Reveal from '../ui/Reveal'
 import Section from '../ui/Section'
 import SectionHeading from '../ui/SectionHeading'
-import MagneticButton from '../ui/MagneticButton'
 import { getIcon } from '../ui/icons'
-import { contact, profile, socials } from '../../data/site'
-import { easeOut, fadeUp, stagger, viewportOnce } from '../../lib/motion'
+import { profile, socials } from '../../data/profile'
+
+const Github = getIcon('github')
 
 export default function Contact() {
   return (
-    <Section id="contact" className="overflow-hidden">
-      <div className="relative">
-        <div className="relative">
-          <SectionHeading
-            title={contact.heading}
-            description={contact.description}
-            align="center"
-          />
-
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={viewportOnce}
-            variants={stagger(0.1, 0.15)}
-            className="mt-12 flex flex-col items-center gap-8"
-          >
-            <motion.div variants={fadeUp}>
-              <MagneticButton
-                href={`mailto:${profile.email}`}
-                className="group inline-flex items-center gap-3 rounded-full bg-slate-100 px-7 py-3.5 text-sm font-semibold text-void transition-colors duration-300 hover:bg-white"
-              >
-                <Mail className="size-4" />
-                {profile.email}
-              </MagneticButton>
-            </motion.div>
-
-            <motion.ul variants={stagger(0.08)} className="flex flex-wrap justify-center gap-3">
-              {socials.map((social) => {
-                const Icon = getIcon(social.icon)
-                return (
-                  <motion.li
-                    key={social.id}
-                    variants={{
-                      hidden: { opacity: 0, y: 16, scale: 0.85 },
-                      show: {
-                        opacity: 1,
-                        y: 0,
-                        scale: 1,
-                        transition: { duration: 0.5, ease: easeOut },
-                      },
-                    }}
-                  >
-                    <MagneticButton
-                      href={social.href}
-                      strength={0.25}
-                      className="group inline-flex items-center gap-2.5 min-h-11 rounded-full border border-white/8 px-5 py-3 text-sm text-slate-400 transition-colors duration-300 hover:border-white/20 hover:text-slate-100"
-                    >
-                      <Icon className="size-4" />
-                      {social.label}
-                    </MagneticButton>
-                  </motion.li>
-                )
-              })}
-            </motion.ul>
-          </motion.div>
-        </div>
-      </div>
+    <Section id="contact">
+      <SectionHeading
+        align="center"
+        title="Me contacter"
+        description="Pour une alternance, un projet ou un problème de PC, le plus simple est de m'écrire."
+      />
+      <Reveal className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <Button href={`mailto:${profile.email}`}>
+          <Mail aria-hidden="true" className="size-4" />
+          {profile.email}
+        </Button>
+        {profile.cv && (
+          <Button href={import.meta.env.BASE_URL + profile.cv} variant="secondary" download>
+            <Download aria-hidden="true" className="size-4" />
+            Télécharger mon CV
+          </Button>
+        )}
+        <Button href={socials.find(({ id }) => id === 'github').href} variant="secondary">
+          <Github className="size-4" />
+          Mon GitHub
+        </Button>
+      </Reveal>
     </Section>
   )
 }

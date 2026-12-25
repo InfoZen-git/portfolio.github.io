@@ -1,59 +1,25 @@
-import { motion } from 'framer-motion'
 import { ArrowUp } from 'lucide-react'
-import { getIcon } from '../ui/icons'
-import { profile, socials } from '../../data/site'
-import { viewportOnce } from '../../lib/motion'
+import SocialLinks from '../ui/SocialLinks'
+import { profile } from '../../data/profile'
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/5 px-5 py-10 sm:px-8">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={viewportOnce}
-        transition={{ duration: 0.8 }}
-        className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row"
-      >
-        <div className="flex flex-col items-center gap-1 sm:items-start">
-          <span className="font-display text-sm font-semibold text-slate-300">
-            {profile.firstName} · {profile.brand}
-          </span>
-          <span className="font-mono text-xs text-muted">
-            © {new Date().getFullYear()} · Conçu et développé en {profile.location}
-          </span>
+    <footer className="border-t border-white/10 px-5 py-10 sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
+        <p className="text-sm text-muted">
+          {profile.firstName} · {profile.brand}, Alsace
+        </p>
+        <div className="flex items-center gap-2">
+          <SocialLinks />
+          <a
+            href="#hero"
+            aria-label="Remonter en haut de page"
+            className="flex size-11 items-center justify-center rounded-full text-slate-300 transition-colors duration-300 hover:text-white"
+          >
+            <ArrowUp aria-hidden="true" className="size-4" />
+          </a>
         </div>
-
-        <ul className="flex items-center gap-2">
-          {socials.map((social) => {
-            const Icon = getIcon(social.icon)
-            return (
-              <li key={social.id}>
-                <motion.a
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={social.label}
-                  whileHover={{ y: -3 }}
-                  className="flex size-11 items-center justify-center rounded-lg text-slate-400 transition-colors duration-300 hover:text-accent"
-                >
-                  <Icon className="size-4" />
-                </motion.a>
-              </li>
-            )
-          })}
-
-          <li>
-            <motion.a
-              href="#hero"
-              aria-label="Remonter en haut de page"
-              whileHover={{ y: -3 }}
-              className="ml-2 flex size-11 items-center justify-center rounded-lg border border-white/8 text-slate-400 transition-colors duration-300 hover:border-accent/40 hover:text-accent"
-            >
-              <ArrowUp className="size-4" />
-            </motion.a>
-          </li>
-        </ul>
-      </motion.div>
+      </div>
     </footer>
   )
 }

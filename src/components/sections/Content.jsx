@@ -1,79 +1,66 @@
-import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import Reveal from '../ui/Reveal'
 import Section from '../ui/Section'
 import SectionHeading from '../ui/SectionHeading'
-import { getIcon } from '../ui/icons'
-import { channels } from '../../data/site'
-import { easeOut, viewportOnce } from '../../lib/motion'
+import SocialLinks from '../ui/SocialLinks'
+import { tiktok, videos } from '../../data/content'
 
-/** Cascade par colonne : chaque carte se révèle pour son propre compte. */
-const cardVariants = {
-  hidden: { opacity: 0, y: 26 },
-  show: (index) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: easeOut, delay: (index % 2) * 0.1 },
-  }),
+function Video({ video, featured = false }) {
+  return (
+    <a
+      href={`https://www.youtube.com/watch?v=${video.id}`}
+      target="_blank"
+      rel="noreferrer noopener"
+      className={`group ${featured ? 'block' : 'grid grid-cols-[9rem_1fr] items-center gap-4 sm:grid-cols-[11rem_1fr]'}`}
+    >
+      <img
+        src={video.image}
+        alt=""
+        width={featured ? 1280 : 480}
+        height={featured ? 720 : 270}
+        loading="lazy"
+        className="h-auto w-full rounded-md border border-white/10 transition-opacity duration-300 group-hover:opacity-85"
+      />
+      <span className={featured ? 'mt-4 block' : 'block'}>
+        <span
+          className={`block leading-snug text-slate-200 transition-colors duration-300 group-hover:text-white ${
+            featured ? 'font-display text-xl font-semibold' : 'font-medium'
+          }`}
+        >
+          {video.title}
+        </span>
+        <span className="mt-1 block text-sm text-muted">{video.kind} sur YouTube</span>
+      </span>
+    </a>
+  )
 }
 
 export default function Content() {
+  const [featured, ...others] = videos
+
   return (
-    <Section id="content">
+    <Section id="contenu">
       <SectionHeading
-        title="Où me suivre"
+        title="Création de contenu"
+        description="Je filme ce que je fais : mon homelab, des montages de PC, l'optimisation de Windows et mes essais avec l'IA."
       />
 
-      <ul className="mt-14 grid gap-5 sm:grid-cols-2">
-        {channels.map((channel, index) => {
-          const Icon = getIcon(channel.icon)
+      <Reveal className="mt-14 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+        <Video video={featured} featured />
+        <ul className="space-y-6">
+          {others.map((video) => (
+            <li key={video.id}>
+              <Video video={video} />
+            </li>
+          ))}
+        </ul>
+      </Reveal>
 
-          return (
-            <motion.li
-              key={channel.id}
-              custom={index}
-              initial="hidden"
-              whileInView="show"
-              viewport={viewportOnce}
-              variants={cardVariants}
-              className="h-full"
-            >
-              <div className="group h-full rounded-2xl border border-white/8 bg-panel/40 transition-colors duration-300 hover:border-white/20">
-                <a
-                  href={channel.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="flex h-full flex-col p-6 sm:p-7"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <motion.span
-                      whileHover={{ rotate: -6, scale: 1.06 }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 14 }}
-                      // La couleur de marque n'apparaît qu'au survol : au repos
-                      // la grille reste monochrome.
-                      className="flex size-12 items-center justify-center rounded-xl border border-white/8 bg-white/[0.03] text-slate-400 transition-colors duration-500 group-hover:[color:var(--brand)]"
-                      style={{ '--brand': channel.accent }}
-                    >
-                      <Icon className="size-5" />
-                    </motion.span>
-
-                    <ArrowUpRight className="size-5 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-300" />
-                  </div>
-
-                  <h3 className="mt-5 font-display text-lg font-semibold text-white">
-                    {channel.name}
-                  </h3>
-                  <p className="mt-1 font-mono text-xs tracking-wide text-muted">
-                    {channel.handle}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                    {channel.description}
-                  </p>
-                </a>
-              </div>
-            </motion.li>
-          )
-        })}
-      </ul>
+      <Reveal className="mt-12 border-t border-white/10 pt-8">
+        <SocialLinks labels />
+        <p className="mt-4 text-sm text-muted">
+          {tiktok.followers.toLocaleString('fr-FR')} abonnés sur TikTok au {tiktok.date}.
+        </p>
+      </Reveal>
     </Section>
   )
 }
