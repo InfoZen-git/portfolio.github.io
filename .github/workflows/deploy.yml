@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - claude/infozen-portfolio-site-1wmsye
   workflow_dispatch:
 
 permissions:
